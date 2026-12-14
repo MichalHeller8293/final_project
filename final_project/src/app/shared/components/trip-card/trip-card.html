@@ -1,1 +1,12 @@
-<p>trip-card works!</p>
+<article class="card">
+  <img class="card-image" [src]="imageSrc()" [alt]="trip().name" />
+
+  <div class="card-body">
+    <h3>{{ trip().name }}</h3>
+    <p class="destination">{{ trip().destination }}</p>
+
+    <a class="view-button" [routerLink]="['/home/trip-details', trip().id]">
+      צפייה בפרטים
+    </a>
+  </div>
+</article>

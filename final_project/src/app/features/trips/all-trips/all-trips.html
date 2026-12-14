@@ -1,13 +1,11 @@
 <h2>כל הטיולים</h2>
 
 @if (error()) {
-  <p>{{ error() }}</p>
+  <p class="error">{{ error() }}</p>
 }
 
-@for (trip of trips(); track trip.id) {
-  <div class="trip">
-    <h3>{{ trip.name }}</h3>
-    <p>{{ trip.destination }} | {{ trip.date | date: 'dd/MM/yyyy' }} | {{ trip.durationDays }} ימים</p>
-    <p>{{ trip.price }} ₪ | נשארו {{ trip.availableSeats }} מקומות</p>
-  </div>
-}
+<div class="trips-grid">
+  @for (trip of trips(); track trip.id) {
+    <app-trip-card [trip]="trip" />
+  }
+</div>

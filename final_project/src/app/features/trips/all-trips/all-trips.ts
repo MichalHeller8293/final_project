@@ -1,10 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { Trips } from '../../../core/services/trips';
 import { Trip } from '../../../models/trip.model';
+import { TripCard } from '../../../shared/components/trip-card/trip-card';
 
 @Component({
-  imports: [DatePipe],
+  imports: [TripCard],
   selector: 'app-all-trips',
   styleUrl: './all-trips.css',
   templateUrl: './all-trips.html',
