@@ -1,1 +1,29 @@
-<p>login works!</p>
+<div class="login-page">
+  <h2>התחברות</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      שם משתמש
+      <input type="text" formControlName="name" />
+    </label>
+    @if (form.controls.name.touched && form.controls.name.hasError('required')) {
+      <div class="error">חובה להזין שם משתמש</div>
+    }
+
+    <label>
+      סיסמה
+      <input type="password" formControlName="password" />
+    </label>
+    @if (form.controls.password.touched && form.controls.password.hasError('required')) {
+      <div class="error">חובה להזין סיסמה</div>
+    }
+
+    @if (error()) {
+      <div class="error">{{ error() }}</div>
+    }
+
+    <button type="submit">התחברות</button>
+  </form>
+
+  <p>אין לך חשבון? <a routerLink="/register">להרשמה</a></p>
+</div>
