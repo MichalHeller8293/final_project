@@ -1,5 +1,7 @@
 <h2>כל הטיולים</h2>
 
+<app-trip-filters (filterChange)="onFilterChange($event)" />
+
 @if (error()) {
   <p class="error">{{ error() }}</p>
 }
@@ -7,5 +9,15 @@
 <div class="trips-grid">
   @for (trip of trips(); track trip.id) {
     <app-trip-card [trip]="trip" />
+  } @empty {
+    @if (!loading() && !error()) {
+      <p>לא נמצאו טיולים</p>
+    }
   }
 </div>
+
+@if (hasMore()) {
+  <button class="load-more" (click)="loadMore()" [disabled]="loading()">
+    @if (loading()) { טוען... } @else { טען עוד }
+  </button>
+}

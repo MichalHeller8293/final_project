@@ -1,17 +1,22 @@
 import { Service, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { TripPage } from '../../models/trip.model';
-
-const API_URL = 'https://localhost:7071/api';
+import { API_URL } from '../api.config';
+import { TripPage, TripQuery } from '../../models/trip.model';
 
 @Service()
 export class Trips {
   private http = inject(HttpClient);
 
-  getTrips(page = 1, pageSize = 10): Observable<TripPage> {
-    return this.http.get<TripPage>(`${API_URL}/trips`, {
-      params: { page, pageSize },
-    });
+  getTrips(query: TripQuery = {}, page = 1, pageSize = 10): Observable<TripPage> {
+    let params = new HttpParams().set('page', page).set('pageSize', pageSize);
+
+    for (const [key, value] of Object.entries(query)) {
+      if (value !== undefined && value !== null && value !== '') {
+        params = params.set(key, value);
+      }
+    }
+
+    return this.http.get<TripPage>(`${API_URL}/trips`, { params });
   }
 }

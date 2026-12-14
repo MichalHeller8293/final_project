@@ -22,3 +22,14 @@ export interface TripPage {
   pageSize: number;
   totalPages: number;
 }
+
+// מה המשתמשת בחרה לסנן ולמיין. כל השדות אופציונליים
+export interface TripQuery {
+  destination?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  fromDate?: string;
+  toDate?: string;
+  sortBy?: 'date' | 'price';
+  sortDir?: 'asc' | 'desc';
+}
