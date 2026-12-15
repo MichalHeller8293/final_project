@@ -43,3 +43,29 @@
 .view-button:hover {
   background: #255a91;
 }
+
+.admin-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.admin-actions button {
+  padding: 5px 12px;
+  border: 1px solid #2f6fb0;
+  border-radius: 6px;
+  background: #fff;
+  color: #2f6fb0;
+  cursor: pointer;
+}
+
+.admin-actions button.delete {
+  border-color: #c0392b;
+  color: #c0392b;
+}
+
+.admin-actions button:disabled {
+  border-color: #ccc;
+  color: #aaa;
+  cursor: not-allowed;
+}

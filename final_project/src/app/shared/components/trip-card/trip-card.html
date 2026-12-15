@@ -8,5 +8,27 @@
     <a class="view-button" [routerLink]="['/home/trip-details', trip().id]">
       צפייה בפרטים
     </a>
+
+    @if (showAdminActions()) {
+      <div class="admin-actions">
+        <button
+          type="button"
+          [disabled]="hasRegistrations()"
+          [title]="hasRegistrations() ? 'אי אפשר לערוך טיול שיש בו נרשמים' : ''"
+          (click)="edit.emit(trip())"
+        >
+          ערוך
+        </button>
+        <button
+          type="button"
+          class="delete"
+          [disabled]="hasRegistrations()"
+          [title]="hasRegistrations() ? 'אי אפשר למחוק טיול שיש בו נרשמים' : ''"
+          (click)="remove.emit(trip())"
+        >
+          מחק
+        </button>
+      </div>
+    }
   </div>
 </article>

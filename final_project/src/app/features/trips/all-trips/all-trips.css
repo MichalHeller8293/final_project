@@ -23,3 +23,23 @@
   background: #9bb5cf;
   cursor: default;
 }
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.add-button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #27ae60;
+  color: #fff;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background: #1f8f4e;
+}
