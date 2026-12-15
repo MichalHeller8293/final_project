@@ -1,4 +1,19 @@
-<h2>כל הטיולים</h2>
+<div class="page-header">
+  <h2>כל הטיולים</h2>
+
+  @if (isAdmin() && !formOpen()) {
+    <button type="button" class="add-button" (click)="openAddForm()">+ הוסף טיול</button>
+  }
+</div>
+
+@if (formOpen()) {
+  <app-trip-form
+    [trip]="editingTrip()"
+    [tags]="tags()"
+    (save)="saveTrip($event)"
+    (cancel)="closeForm()"
+  />
+}
 
 <app-trip-filters (filterChange)="onFilterChange($event)" />
 
@@ -8,7 +23,12 @@
 
 <div class="trips-grid">
   @for (trip of trips(); track trip.id) {
-    <app-trip-card [trip]="trip" />
+    <app-trip-card
+      [trip]="trip"
+      [showAdminActions]="isAdmin()"
+      (edit)="openEditForm($event)"
+      (remove)="askDelete($event)"
+    />
   } @empty {
     @if (!loading() && !error()) {
       <p>לא נמצאו טיולים</p>
@@ -20,4 +40,11 @@
   <button class="load-more" (click)="loadMore()" [disabled]="loading()">
     @if (loading()) { טוען... } @else { טען עוד }
   </button>
+}
+
+@if (tripToDelete()) {
+  <app-confirm-dialog
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
 }

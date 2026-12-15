@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { API_URL } from '../api.config';
 import { Trip, TripData, TripPage, TripQuery } from '../../models/trip.model';
+import { Tag } from '../../models/tag.model';
 
 @Service()
 export class Trips {
@@ -39,5 +40,9 @@ export class Trips {
   // מחיקת טיול. השרת לא מחזיר תוכן
   deleteTrip(id: number): Observable<void> {
     return this.http.delete<void>(`${API_URL}/trips/${id}`);
+  }
+    // כל התגיות במערכת, בשביל טופס הטיול
+  getTags(): Observable<Tag[]> {
+    return this.http.get<Tag[]>(`${API_URL}/tags`);
   }
 }

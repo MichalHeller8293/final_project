@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,11 @@ import { Component } from '@angular/core';
   styleUrl: './confirm-dialog.css',
   templateUrl: './confirm-dialog.html',
 })
-export class ConfirmDialog {}
+export class ConfirmDialog {
+  // השאלה שמוצגת. אם ההורה לא נותן, מוצג "האם אתה בטוח?"
+  message = input('האם אתה בטוח?');
+
+  // התשובה של המשתמשת
+  confirmed = output<void>();
+  cancelled = output<void>();
+}

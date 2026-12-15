@@ -1,1 +1,10 @@
-<p>confirm-dialog works!</p>
+<div class="overlay" (click)="cancelled.emit()">
+  <div class="dialog" (click)="$event.stopPropagation()">
+    <p>{{ message() }}</p>
+
+    <div class="buttons">
+      <button type="button" class="confirm" (click)="confirmed.emit()">אישור</button>
+      <button type="button" class="cancel" (click)="cancelled.emit()">ביטול</button>
+    </div>
+  </div>
+</div>
