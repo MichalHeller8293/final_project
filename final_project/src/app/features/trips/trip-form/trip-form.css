@@ -1,0 +1,82 @@
+.trip-form {
+  padding: 16px;
+  margin-bottom: 20px;
+  border: 2px solid #2f6fb0;
+  border-radius: 10px;
+  background: #f7f9fc;
+}
+
+.trip-form h3 {
+  margin-top: 0;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.fields .wide {
+  grid-column: 1 / -1;
+}
+
+.fields input,
+.fields textarea {
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.fields input.ng-touched.ng-invalid,
+.fields textarea.ng-touched.ng-invalid {
+  border-color: #c0392b;
+}
+
+.field-error {
+  color: #c0392b;
+  font-size: 12px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.buttons button {
+  padding: 7px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.buttons button[type='submit'] {
+  background: #2f6fb0;
+  color: #fff;
+}
+
+.buttons button[type='button'] {
+  background: #e0e0e0;
+}

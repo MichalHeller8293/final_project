@@ -1,1 +1,87 @@
-<p>trip-form works!</p>
+<form class="trip-form" [formGroup]="form" (ngSubmit)="submit()">
+  <h3>{{ isEdit() ? 'עריכת טיול' : 'הוספת טיול חדש' }}</h3>
+
+  <div class="fields">
+    <label>
+      שם הטיול *
+      <input type="text" formControlName="name" />
+      @if (form.controls.name.touched && form.controls.name.invalid) {
+        <span class="field-error">חובה למלא שם, עד 100 תווים</span>
+      }
+    </label>
+
+    <label>
+      יעד *
+      <input type="text" formControlName="destination" />
+      @if (form.controls.destination.touched && form.controls.destination.invalid) {
+        <span class="field-error">חובה למלא יעד, עד 100 תווים</span>
+      }
+    </label>
+
+    <label>
+      תאריך *
+      <input type="date" formControlName="date" />
+      @if (form.controls.date.touched && form.controls.date.invalid) {
+        <span class="field-error">חובה לבחור תאריך</span>
+      }
+    </label>
+
+    <label>
+      משך בימים *
+      <input type="number" formControlName="durationDays" />
+      @if (form.controls.durationDays.touched && form.controls.durationDays.invalid) {
+        <span class="field-error">בין 1 ל־60 ימים</span>
+      }
+    </label>
+
+    <label>
+      מחיר לאדם *
+      <input type="number" formControlName="price" />
+      @if (form.controls.price.touched && form.controls.price.invalid) {
+        <span class="field-error">בין 0 ל־100000</span>
+      }
+    </label>
+
+    <label>
+      מספר משתתפים מקסימלי *
+      <input type="number" formControlName="maxPeople" />
+      @if (form.controls.maxPeople.touched && form.controls.maxPeople.invalid) {
+        <span class="field-error">בין 1 ל־500</span>
+      }
+    </label>
+
+    <label class="wide">
+      כתובת תמונה
+      <input type="text" formControlName="imageUrl" placeholder="https://..." />
+    </label>
+
+    <label class="wide">
+      תיאור
+      <textarea formControlName="description" rows="3"></textarea>
+      @if (form.controls.description.touched && form.controls.description.invalid) {
+        <span class="field-error">עד 1000 תווים</span>
+      }
+    </label>
+  </div>
+
+  @if (tags().length > 0) {
+    <div class="tags">
+      תגיות:
+      @for (tag of tags(); track tag.id) {
+        <label class="tag">
+          <input
+            type="checkbox"
+            [checked]="form.controls.tagIds.value.includes(tag.id)"
+            (change)="toggleTag(tag.id, $any($event.target).checked)"
+          />
+          {{ tag.name }}
+        </label>
+      }
+    </div>
+  }
+
+  <div class="buttons">
+    <button type="submit">שמור</button>
+    <button type="button" (click)="cancel.emit()">ביטול</button>
+  </div>
+</form>
