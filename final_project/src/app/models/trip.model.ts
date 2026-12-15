@@ -1,5 +1,5 @@
 export interface Trip {
-     id: number;
+  id: number;
   name: string;
   destination: string;
   date: string;
@@ -32,4 +32,17 @@ export interface TripQuery {
   toDate?: string;
   sortBy?: 'date' | 'price';
   sortDir?: 'asc' | 'desc';
+}
+
+// מה ששולחים לשרת בהוספה או בעדכון של טיול
+export interface TripData {
+  name: string;
+  destination: string;
+  date: string;
+  durationDays: number;
+  price: number;
+  maxPeople: number;
+  description: string | null;
+  imageUrl: string | null;
+  tagIds: number[];
 }
