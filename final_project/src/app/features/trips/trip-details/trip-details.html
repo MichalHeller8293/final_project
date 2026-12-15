@@ -1,1 +1,37 @@
-<p>trip-details works!</p>
+<a class="back-link" routerLink="/home/all-trips">→ חזרה לכל הטיולים</a>
+@if (error()) {
+  
+<p class="error">{{ error() }}</p>
+} @else if (trip(); as t) {
+  
+<article class="details">
+    
+<img class="details-image" [src]="imageSrc()" [alt]="t.name" />
+    
+<div class="details-body">
+      
+<h2>{{ t.name }}</h2>
+      
+<p><strong>יעד:</strong> {{ t.destination }}</p>
+      
+<p><strong>תאריך:</strong> {{ t.date | date: 'dd/MM/yyyy' }} ({{ t.durationDays }} ימים)</p>
+      
+<p><strong>מחיר:</strong> {{ t.price }} ₪ לאדם</p>
+      
+<p><strong>רשומים:</strong> {{ t.registeredCount }} מתוך {{ t.maxPeople }}</p>
+      
+@if (t.description) {
+        
+<p class="description">{{ t.description }}</p>
+      
+}
+      
+<!-- כאן ייכנס אזור ההרשמה (חלק ב') -->
+    
+</div>
+  
+</article>
+} @else {
+  
+<p>טוען...</p>
+}
