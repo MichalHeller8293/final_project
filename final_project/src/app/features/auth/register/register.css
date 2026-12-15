@@ -1,0 +1,33 @@
+/* המסגרת של הטופס, באמצע המסך */
+.register-page {
+  max-width: 320px;
+  margin: 60px auto;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+/* כל שדה בשורה משלו */
+label {
+  display: block;
+  margin-top: 12px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 6px;
+  margin-top: 4px;
+}
+
+button {
+  margin-top: 16px;
+  width: 100%;
+  padding: 8px;
+}
+
+/* הודעות שגיאה באדום */
+.error {
+  color: red;
+  font-size: 14px;
+}

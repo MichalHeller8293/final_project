@@ -1,1 +1,63 @@
-<p>register works!</p>
+<div class="register-page">
+  <h2>הרשמה</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <!-- שם משתמש -->
+    <label>
+      שם משתמש
+      <input type="text" formControlName="name" />
+    </label>
+    <!-- שגיאה: אם נגעו בשדה והוא לא עומד בחוקים -->
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+      <div class="error">3-20 תווים: אותיות באנגלית, ספרות וקו תחתון, בלי רווחים</div>
+    }
+
+    <!-- שם פרטי -->
+    <label>
+      שם פרטי
+      <input type="text" formControlName="firstName" />
+    </label>
+    @if (form.controls.firstName.touched && form.controls.firstName.invalid) {
+      <div class="error">חובה להזין שם פרטי</div>
+    }
+
+    <!-- שם משפחה -->
+    <label>
+      שם משפחה
+      <input type="text" formControlName="lastName" />
+    </label>
+    @if (form.controls.lastName.touched && form.controls.lastName.invalid) {
+      <div class="error">חובה להזין שם משפחה</div>
+    }
+
+    <!-- סיסמה -->
+    <label>
+      סיסמה
+      <input type="password" formControlName="password" />
+    </label>
+    @if (form.controls.password.touched && form.controls.password.invalid) {
+      <div class="error">לפחות 8 תווים, עם אות באנגלית וספרה</div>
+    }
+
+    <!-- אימות סיסמה -->
+    <label>
+      אימות סיסמה
+      <input type="password" formControlName="verifyPassword" />
+    </label>
+    <!-- השגיאה על כל הטופס (passwordsMatch), לכן form.hasError -->
+    @if (form.controls.verifyPassword.touched && form.hasError('mismatch')) {
+      <div class="error">הסיסמאות לא תואמות</div>
+    }
+
+    <!-- שגיאה מהשרת, למשל שם תפוס -->
+    @if (error()) {
+      <div class="error">{{ error() }}</div>
+    }
+
+    <button type="submit">הרשמה</button>
+  </form>
+
+  <!-- קישור לעמוד ההתחברות -->
+  <p>כבר יש לך חשבון? <a routerLink="/login">להתחברות</a></p>
+</div>
