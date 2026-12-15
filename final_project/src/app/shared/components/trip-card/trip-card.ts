@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Trip } from '../../../models/trip.model';
 
@@ -15,6 +15,16 @@ export class TripCard {
   // הטיול מגיע מהקומפוננטה שמשתמשת בכרטיס. חובה לתת אותו
   trip = input.required<Trip>();
 
+  // האם להציג כפתורי עריכה ומחיקה. ברירת מחדל: לא
+  showAdminActions = input(false);
+
+  // הודעות להורה: לחצו "ערוך" או "מחק" על הטיול הזה
+  edit = output<Trip>();
+  remove = output<Trip>();
+
   // אם לטיול יש תמונה נציג אותה, ואם לא נציג את תמונת ברירת המחדל
   imageSrc = computed(() => this.trip().imageUrl || DEFAULT_IMAGE);
+
+  // לטיול עם נרשמים אסור לערוך או למחוק
+  hasRegistrations = computed(() => this.trip().registeredCount > 0);
 }
