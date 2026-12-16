@@ -1,1 +1,27 @@
-<p>my-trips works!</p>
+<h2>הטיולים שלי</h2>
+
+<!-- הסינון של ללי. כשבוחרים משהו, נקראת onFilterChange -->
+<app-trip-filters (filterChange)="onFilterChange($event)" />
+
+@if (loading()) {
+  <p>טוען...</p>
+}
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+<!-- הכרטיסים: אותו TripCard כמו ב-All Trips, בלי כפתורי ניהול -->
+<div class="trips-grid">
+  @for (trip of visibleTrips(); track trip.id) {
+    <app-trip-card [trip]="trip" />
+  } @empty {
+    @if (!loading() && !error()) {
+      @if (trips().length === 0) {
+        <p>עוד לא נרשמת לאף טיול</p>
+      } @else {
+        <p>אין טיולים שמתאימים לסינון</p>
+      }
+    }
+  }
+</div>
