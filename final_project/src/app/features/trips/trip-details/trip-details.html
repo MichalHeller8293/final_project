@@ -26,7 +26,36 @@
       
 }
       
-<!-- כאן ייכנס אזור ההרשמה (חלק ב') -->
+      <!-- אזור ההרשמה: לפי המצב של המשתמש המחובר -->
+      <section class="booking-area">
+        @if (t.isPast) {
+          <!-- טיול שעבר: אי אפשר להירשם -->
+          <p>הטיול כבר התקיים</p>
+        } @else if (myBooking(); as booking) {
+          <!-- כבר רשום: מציגים את ההזמנה וכפתור ביטול -->
+          <p>את רשומה לטיול הזה ({{ booking.people }} אנשים)</p>
+          <button type="button" class="cancel-button" (click)="cancel()" [disabled]="busy()">
+            בטל הרשמה
+          </button>
+        } @else {
+          <!-- לא רשום: שדה למספר אנשים וכפתור הרשמה -->
+          <label>
+            מספר אנשים
+            <input type="number" min="1" max="10" [formControl]="people" />
+          </label>
+          @if (people.touched && people.invalid) {
+            <div class="error">יש להזין מספר בין 1 ל-10</div>
+          }
+          <button type="button" class="register-button" (click)="register()" [disabled]="busy()">
+            הרשם
+          </button>
+        }
+
+        <!-- שגיאה מהשרת, למשל "נשארו רק 2 מקומות" -->
+        @if (bookingError()) {
+          <p class="error">{{ bookingError() }}</p>
+        }
+      </section>
     
 </div>
   
