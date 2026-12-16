@@ -45,3 +45,43 @@
 .error {
   color: #c0392b;
 }
+/* אזור ההרשמה */
+.booking-area {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #ddd;
+}
+
+.booking-area label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.booking-area input {
+  width: 80px;
+  padding: 6px;
+  margin-right: 8px;
+}
+
+.register-button,
+.cancel-button {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.register-button {
+  background: #27ae60;
+}
+
+.cancel-button {
+  background: #c0392b;
+}
+
+.register-button:disabled,
+.cancel-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
