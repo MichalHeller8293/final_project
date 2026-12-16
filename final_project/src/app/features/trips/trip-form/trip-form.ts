@@ -1,4 +1,4 @@
-import { Component, computed, effect, input, output } from '@angular/core';
+import { Component, ElementRef, computed, effect, input, output, viewChild } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Trip, TripData } from '../../../models/trip.model';
 import { Tag } from '../../../models/tag.model';
@@ -20,6 +20,9 @@ export class TripForm {
   cancel = output<void>();
 
   isEdit = computed(() => this.trip() !== null);
+
+  // הפניה לאלמנט ה-form ב-HTML (מסומן שם ב-#formElement)
+  private formElement = viewChild<ElementRef<HTMLFormElement>>('formElement');
 
   form = new FormGroup({
     name: new FormControl('', {
@@ -69,6 +72,12 @@ export class TripForm {
       } else {
         this.form.reset();
       }
+    });
+
+    // גלילה אוטומטית לטופס: כשהטופס מופיע, או כשבוחרים טיול אחר לעריכה
+    effect(() => {
+      this.trip();
+      this.formElement()?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
 
