@@ -130,3 +130,20 @@
 .booking-area .error {
   margin-top: 10px;
 }
+
+/* שורת התגיות בדף הפרטים */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+/* תגית אחת, אותו עיצוב כמו בכרטיס */
+.tag {
+  padding: 3px 12px;
+  border-radius: 12px;
+  background: #e6f6f6;
+  color: #0b7a7a;
+  font-size: 0.9em;
+}

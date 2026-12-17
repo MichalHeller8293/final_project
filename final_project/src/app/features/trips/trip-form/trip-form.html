@@ -1,4 +1,4 @@
-<form class="trip-form" [formGroup]="form" (ngSubmit)="submit()">
+<form #formElement class="trip-form" [formGroup]="form" (ngSubmit)="submit()">
   <h3>{{ isEdit() ? 'עריכת טיול' : 'הוספת טיול חדש' }}</h3>
 
   <div class="fields">

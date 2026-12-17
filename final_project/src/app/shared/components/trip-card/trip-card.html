@@ -10,6 +10,16 @@
     <p class="destination">📍 {{ trip().destination }}</p>
     <p class="meta">📅 {{ trip().date | date: 'dd/MM/yyyy' }} · {{ trip().durationDays }} ימים</p>
 
+    <!-- התגיות של הטיול. מציגים רק אם יש לפחות תגית אחת -->
+@if (trip().tags.length > 0) {
+  <div class="tags">
+    <!-- לולאה על מערך השמות. track לפי השם כי הוא ייחודי -->
+    @for (tag of trip().tags; track tag) {
+      <span class="tag">{{ tag }}</span>
+    }
+  </div>
+}
+
     <a class="view-button" [routerLink]="['/home/trip-details', trip().id]">
       צפייה בפרטים
     </a>
