@@ -69,3 +69,19 @@
   color: #aaa;
   cursor: not-allowed;
 }
+
+/* שורת התגיות: מסודרות אחת ליד השנייה, ויורדות שורה אם אין מקום */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* תגית אחת: תווית קטנה עם רקע כחול בהיר ופינות מעוגלות */
+.tag {
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: #e8f0fa;
+  color: #2f6fb0;
+  font-size: 0.85em;
+}
