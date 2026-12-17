@@ -1,5 +1,8 @@
 <div class="page-header">
-  <h2>כל הטיולים</h2>
+  <div>
+    <h2>כל הטיולים</h2>
+    <p>מגוון טיולים מאורגנים ליעדים בעולם</p>
+  </div>
 
   @if (isAdmin() && !formOpen()) {
     <button type="button" class="add-button" (click)="openAddForm()">+ הוסף טיול</button>
@@ -31,7 +34,7 @@
     />
   } @empty {
     @if (!loading() && !error()) {
-      <p>לא נמצאו טיולים</p>
+      <p class="empty-message">לא נמצאו טיולים</p>
     }
   }
 </div>

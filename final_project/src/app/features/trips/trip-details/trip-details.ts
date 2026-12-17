@@ -8,8 +8,7 @@ import { Auth } from '../../../core/services/auth';
 import { Bookings } from '../../../core/services/bookings';
 import { Trip } from '../../../models/trip.model';
 import { Booking } from '../../../models/booking.model';
-
-const DEFAULT_IMAGE = '/images/default-trip.svg';
+import { imageForDestination } from '../../../shared/trip-image';
 
 @Component({
   imports: [DatePipe, RouterLink, ReactiveFormsModule],
@@ -29,8 +28,13 @@ export class TripDetails {
   trip = signal<Trip | null>(null);
   error = signal('');
 
-  // אם לטיול אין תמונה, מציגים את תמונת ברירת המחדל
-  imageSrc = computed(() => this.trip()?.imageUrl || DEFAULT_IMAGE);
+  // אם לטיול אין תמונה, בוחרים תמונה לפי היעד
+  imageSrc = computed(() => this.trip()?.imageUrl || imageForDestination(this.trip()?.destination ?? ''));
+
+  // אם קובץ התמונה לא נמצא, מציגים את תמונת ברירת המחדל
+  useDefaultImage(event: Event) {
+    (event.target as HTMLImageElement).src = '/images/default-trip.svg';
+  }
 
   //  ההזמנה של המשתמש לטיול הזה (null = לא רשום)
   myBooking = signal<Booking | null>(null);

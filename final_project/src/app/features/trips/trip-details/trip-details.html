@@ -6,7 +6,7 @@
   
 <article class="details">
     
-<img class="details-image" [src]="imageSrc()" [alt]="t.name" />
+<img class="details-image" [src]="imageSrc()" [alt]="t.name" (error)="useDefaultImage($event)" />
     
 <div class="details-body">
       

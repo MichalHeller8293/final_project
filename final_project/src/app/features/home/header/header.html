@@ -1,6 +1,9 @@
 <header class="header">
-  <!-- שם המשתמש המחובר -->
-  <span class="user-name">שלום, {{ user()?.fullName }}</span>
+  <!-- הלוגו ושם המשתמש המחובר -->
+  <div class="brand">
+    <span class="logo">✈ Trip Planner</span>
+    <span class="user-name">שלום, {{ user()?.fullName }}</span>
+  </div>
 
   <!-- כפתורי ניווט. routerLinkActive מסמן את הכפתור של העמוד הנוכחי -->
   <nav class="nav">

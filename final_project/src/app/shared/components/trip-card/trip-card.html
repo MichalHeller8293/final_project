@@ -1,9 +1,14 @@
 <article class="card">
-  <img class="card-image" [src]="imageSrc()" [alt]="trip().name" />
+  <!-- התמונה, ועליה תגית המחיר -->
+  <div class="image-box">
+    <img class="card-image" [src]="imageSrc()" [alt]="trip().name" (error)="useDefaultImage($event)" />
+    <span class="price-badge">{{ trip().price }} ₪</span>
+  </div>
 
   <div class="card-body">
     <h3>{{ trip().name }}</h3>
-    <p class="destination">{{ trip().destination }}</p>
+    <p class="destination">📍 {{ trip().destination }}</p>
+    <p class="meta">📅 {{ trip().date | date: 'dd/MM/yyyy' }} · {{ trip().durationDays }} ימים</p>
 
     <a class="view-button" [routerLink]="['/home/trip-details', trip().id]">
       צפייה בפרטים

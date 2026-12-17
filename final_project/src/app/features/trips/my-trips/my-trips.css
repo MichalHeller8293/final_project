@@ -1,10 +1,1 @@
-/* הכרטיסים ברשת, כמו ב-All Trips */
-.trips-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
-}
-
-.error {
-  color: #c0392b;
-}
+/* הבאנר והרשת של הכרטיסים נמצאים ב-styles.css */

@@ -1,1 +1,227 @@
-/* You can add global styles to this file, and also import other style files */
+/* עיצוב כללי לכל האתר */
+:root {
+  --primary: #0f4c81;
+  --primary-dark: #0b3a63;
+  --accent: #f28c28;
+  --accent-dark: #d9741a;
+  --teal: #0fa3a3;
+  --danger: #d64545;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --bg: #f3f6fb;
+  --card: #ffffff;
+  --border: #e3e8f0;
+  --radius: 14px;
+  --shadow: 0 6px 20px rgba(15, 76, 129, 0.1);
+  --shadow-hover: 0 14px 32px rgba(15, 76, 129, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  direction: rtl;
+  font-family: 'Rubik', 'Segoe UI', Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+}
+
+a {
+  color: var(--primary);
+}
+
+/* שדות וכפתורים מקבלים את הגופן של האתר */
+input, select, textarea, button {
+  font-family: inherit;
+  font-size: 15px;
+}
+
+input, select, textarea {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.15);
+}
+
+button {
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* באנר עליון בעמודי הרשימות (כל הטיולים / הטיולים שלי) */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 150px;
+  padding: 24px 32px;
+  margin-bottom: 24px;
+  border-radius: var(--radius);
+  color: #fff;
+  background:
+    linear-gradient(to left, rgba(11, 58, 99, 0.85), rgba(11, 58, 99, 0.2)),
+    url('/images/hero.jpg') center / cover;
+  box-shadow: var(--shadow);
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 34px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.page-header p {
+  margin: 6px 0 0;
+  opacity: 0.9;
+}
+
+/* רשת הכרטיסים */
+.trips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.error {
+  color: var(--danger);
+}
+
+.empty-message {
+  grid-column: 1 / -1;
+  padding: 40px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 18px;
+  background: var(--card);
+  border-radius: var(--radius);
+}
+
+/* עמודי התחברות והרשמה: תמונה בצד אחד, טופס בצד השני */
+.auth-page {
+  display: flex;
+  min-height: 100vh;
+}
+
+.auth-art {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 48px;
+  color: #fff;
+  background:
+    linear-gradient(to top, rgba(8, 30, 60, 0.75), rgba(8, 30, 60, 0) 60%),
+    url('/images/hero.jpg') center / cover;
+}
+
+.auth-art h1 {
+  margin: 0;
+  font-size: 52px;
+}
+
+.auth-art p {
+  margin: 8px 0 0;
+  font-size: 20px;
+  opacity: 0.9;
+}
+
+.auth-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: var(--bg);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 36px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.auth-card h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  color: var(--primary);
+}
+
+.auth-card label {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.auth-card input {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  margin-top: 6px;
+}
+
+.auth-card button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), #f5a742);
+  box-shadow: 0 6px 16px rgba(242, 140, 40, 0.35);
+  cursor: pointer;
+}
+
+.auth-card button:hover {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+}
+
+.auth-card .error {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.auth-card p {
+  margin: 20px 0 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.auth-card p a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* מסך צר (טלפון): מסתירים את התמונה */
+@media (max-width: 800px) {
+  .auth-art {
+    display: none;
+  }
+}
+
+.auth-card p.subtitle {
+  margin: 0 0 8px;
+  text-align: right;
+}

@@ -1,46 +1,59 @@
+/* פס הסינון: כרטיס לבן עם השדות בשורה */
 .filters {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 12px;
-  padding: 12px;
-  margin-bottom: 16px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  background: #f7f9fc;
+  gap: 14px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(15, 76, 129, 0.08);
 }
 
 .filters label {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 14px;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
 }
 
 .filters input,
 .filters select {
-  padding: 6px 8px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  padding: 9px 10px;
+  min-width: 130px;
 }
 
 .buttons {
   display: flex;
   gap: 8px;
+  margin-inline-start: auto;
 }
 
 .buttons button {
-  padding: 7px 16px;
+  padding: 10px 22px;
   border: none;
-  border-radius: 6px;
+  border-radius: 10px;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .buttons button[type='submit'] {
-  background: #2f6fb0;
+  background: #f28c28;
   color: #fff;
 }
 
+.buttons button[type='submit']:hover {
+  background: #d9741a;
+}
+
 .buttons button[type='button'] {
-  background: #e0e0e0;
+  background: #eef2f7;
+  color: #1f2937;
+}
+
+.buttons button[type='button']:hover {
+  background: #dfe5ee;
 }

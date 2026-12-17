@@ -1,38 +1,70 @@
-/* פס הכותרת: השם בצד אחד, הכפתורים בצד השני */
+/* פס עליון שנשאר למעלה גם כשגוללים */
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 20px;
-  background-color: #1e3a8a;
+  padding: 14px 32px;
   color: white;
+  background: linear-gradient(90deg, #0b3a63, #0f4c81 55%, #1d6fa5);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 .user-name {
-  font-weight: bold;
+  padding-right: 18px;
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+  opacity: 0.9;
 }
 
-/* הכפתורים בשורה, עם רווח ביניהם */
 .nav {
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
 
-/* קישורים וכפתור באותו מראה */
 .nav a,
 .nav button {
-  padding: 6px 14px;
-  border: 1px solid white;
-  border-radius: 4px;
-  background: none;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
   color: white;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 15px;
   cursor: pointer;
+  transition: background 0.2s;
 }
 
-/* הכפתור של העמוד הנוכחי (routerLinkActive) */
+.nav a:hover,
+.nav button:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* העמוד הנוכחי */
 .nav a.active {
-  background-color: white;
-  color: #1e3a8a;
+  background: white;
+  color: #0f4c81;
+  font-weight: 700;
+}
+
+/* כפתור ההתנתקות בכתום */
+.nav button {
+  background: #f28c28;
+}
+
+.nav button:hover {
+  background: #d9741a;
 }

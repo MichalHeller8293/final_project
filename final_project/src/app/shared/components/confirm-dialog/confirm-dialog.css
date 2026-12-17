@@ -1,25 +1,34 @@
+/* רקע כהה שמכסה את כל המסך */
 .overlay {
   position: fixed;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(8, 30, 60, 0.55);
+  backdrop-filter: blur(3px);
   z-index: 1000;
 }
 
 .dialog {
-  min-width: 280px;
-  padding: 20px 24px;
-  border-radius: 10px;
+  min-width: 320px;
+  padding: 28px 32px;
+  border-radius: 18px;
   background: #fff;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
   text-align: center;
+  animation: pop 0.2s ease-out;
+}
+
+@keyframes pop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
 }
 
 .dialog p {
-  margin: 0 0 16px;
-  font-size: 18px;
+  margin: 0 0 20px;
+  font-size: 19px;
+  font-weight: 500;
 }
 
 .buttons {
@@ -29,17 +38,26 @@
 }
 
 .buttons button {
-  padding: 7px 20px;
+  padding: 10px 26px;
   border: none;
-  border-radius: 6px;
+  border-radius: 10px;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .confirm {
-  background: #c0392b;
+  background: #d64545;
   color: #fff;
 }
 
+.confirm:hover {
+  background: #b83636;
+}
+
 .cancel {
-  background: #e0e0e0;
+  background: #eef2f7;
+}
+
+.cancel:hover {
+  background: #dfe5ee;
 }

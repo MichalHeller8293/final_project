@@ -1,4 +1,10 @@
-<h2>הטיולים שלי</h2>
+<!-- באנר עליון -->
+<div class="page-header">
+  <div>
+    <h2>הטיולים שלי</h2>
+    <p>כל הטיולים שנרשמת אליהם</p>
+  </div>
+</div>
 
 <!-- הסינון של ללי. כשבוחרים משהו, נקראת onFilterChange -->
 <app-trip-filters (filterChange)="onFilterChange($event)" />
@@ -18,9 +24,9 @@
   } @empty {
     @if (!loading() && !error()) {
       @if (trips().length === 0) {
-        <p>עוד לא נרשמת לאף טיול</p>
+        <p class="empty-message">עוד לא נרשמת לאף טיול</p>
       } @else {
-        <p>אין טיולים שמתאימים לסינון</p>
+        <p class="empty-message">אין טיולים שמתאימים לסינון</p>
       }
     }
   }
