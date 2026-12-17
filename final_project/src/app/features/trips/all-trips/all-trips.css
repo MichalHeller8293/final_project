@@ -1,22 +1,19 @@
-.trips-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
-}
-
-.error {
-  color: #c0392b;
-}
+/* הבאנר והרשת של הכרטיסים נמצאים ב-styles.css */
 
 .load-more {
   display: block;
-  margin: 20px auto;
-  padding: 8px 24px;
+  margin: 32px auto 0;
+  padding: 12px 36px;
   border: none;
   border-radius: 6px;
-  background: #2f6fb0;
+  background: #0f2a3d;
   color: #fff;
+  font-weight: 500;
   cursor: pointer;
+}
+
+.load-more:hover:not(:disabled) {
+  background: #14b8a6;
 }
 
 .load-more:disabled {
@@ -24,22 +21,17 @@
   cursor: default;
 }
 
-.page-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
 .add-button {
-  padding: 8px 18px;
+  padding: 12px 24px;
   border: none;
   border-radius: 6px;
-  background: #27ae60;
+  background: #14b8a6;
   color: #fff;
+  font-size: 16px;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .add-button:hover {
-  background: #1f8f4e;
+  background: #0d9488;
 }

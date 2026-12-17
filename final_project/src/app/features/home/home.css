@@ -1,4 +1,7 @@
-/* רווח מסביב לעמוד הפנימי */
+/* התוכן באמצע המסך, ברוחב מוגבל */
 .content {
-  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+  overflow: visible;
 }

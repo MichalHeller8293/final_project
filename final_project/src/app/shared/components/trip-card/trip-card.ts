@@ -1,12 +1,11 @@
 import { Component, computed, input, output } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Trip } from '../../../models/trip.model';
-
-// תמונה מתיקיית public. הסלאש בהתחלה חשוב: הכתובת תמיד מהשורש של האתר
-const DEFAULT_IMAGE = '/images/default-trip.svg';
+import { imageForDestination } from '../../trip-image';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, DatePipe],
   selector: 'app-trip-card',
   styleUrl: './trip-card.css',
   templateUrl: './trip-card.html',
@@ -22,8 +21,13 @@ export class TripCard {
   edit = output<Trip>();
   remove = output<Trip>();
 
-  // אם לטיול יש תמונה נציג אותה, ואם לא נציג את תמונת ברירת המחדל
-  imageSrc = computed(() => this.trip().imageUrl || DEFAULT_IMAGE);
+  // אם לטיול יש תמונה נציג אותה, ואם לא נבחר תמונה לפי היעד
+  imageSrc = computed(() => this.trip().imageUrl || imageForDestination(this.trip().destination));
+
+  // אם קובץ התמונה לא נמצא, מציגים את תמונת ברירת המחדל
+  useDefaultImage(event: Event) {
+    (event.target as HTMLImageElement).src = '/images/default-trip.svg';
+  }
 
   // לטיול עם נרשמים אסור לערוך או למחוק
   hasRegistrations = computed(() => this.trip().registeredCount > 0);

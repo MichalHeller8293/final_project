@@ -1,1 +1,258 @@
-/* You can add global styles to this file, and also import other style files */
+/* עיצוב כללי לכל האתר */
+:root {
+  --primary: #0f2a3d;
+  --primary-dark: #081c2b;
+  --accent: #14b8a6;
+  --accent-dark: #0d9488;
+  --teal: #0d9488;
+  --danger: #d64545;
+  --text: #0f172a;
+  --muted: #64748b;
+  --bg: #eef5f7;
+  --card: #ffffff;
+  --border: #dbe4ea;
+  --radius: 16px;
+  --shadow: 0 6px 20px rgba(15, 42, 61, 0.1);
+  --shadow-hover: 0 14px 32px rgba(15, 42, 61, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  direction: rtl;
+  font-family: 'Heebo', 'Segoe UI', Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+}
+
+a {
+  color: var(--primary);
+}
+
+/* שדות וכפתורים מקבלים את הגופן של האתר */
+input, select, textarea, button {
+  font-family: inherit;
+  font-size: 15px;
+}
+
+input, select, textarea {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(15, 42, 61, 0.15);
+}
+
+button {
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* באנר גדול עם תמונה בראש עמודי הרשימות (כל הטיולים / הטיולים שלי) */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 360px;
+  /* יוצא מהרוחב המוגבל של התוכן ונפרש לכל רוחב המסך */
+  margin: -28px calc(50% - 50vw) 32px;
+  padding: 48px max(24px, calc(50vw - 576px));
+  color: #fff;
+  background:
+    linear-gradient(to left, rgba(8, 28, 43, 0.7), rgba(8, 28, 43, 0.05) 65%),
+    url('/images/hero.jpg') center / cover;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 46px;
+  line-height: 1.15;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.page-header p {
+  margin: 10px 0 0;
+  font-size: 19px;
+  opacity: 0.95;
+}
+
+/* כותרת קטנה מעל רשימה */
+.section-title {
+  margin: 32px 0 4px;
+  font-size: 26px;
+}
+
+/* רשת הכרטיסים */
+.trips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 28px;
+}
+
+.error {
+  color: var(--danger);
+}
+
+.empty-message {
+  grid-column: 1 / -1;
+  padding: 40px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 18px;
+  background: var(--card);
+  border-radius: var(--radius);
+}
+
+/* עמודי התחברות והרשמה: תמונה בצד אחד, טופס בצד השני */
+.auth-page {
+  display: flex;
+  min-height: 100vh;
+}
+
+.auth-art {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 48px;
+  color: #fff;
+  background:
+    linear-gradient(to top, rgba(8, 28, 43, 0.75), rgba(8, 28, 43, 0) 60%),
+    url('/images/hero.jpg') center / cover;
+}
+
+.auth-art h1 {
+  margin: 0;
+  font-size: 52px;
+}
+
+.auth-art p {
+  margin: 8px 0 0;
+  font-size: 20px;
+  opacity: 0.9;
+}
+
+.auth-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: var(--bg);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 36px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.auth-card h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  color: var(--primary);
+}
+
+.auth-card label {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.auth-card input {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  margin-top: 6px;
+}
+
+.auth-card button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+.auth-card button:hover {
+  background: var(--accent-dark);
+}
+
+.auth-card .error {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.auth-card p {
+  margin: 20px 0 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.auth-card p a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* מסך צר (טלפון): מסתירים את התמונה */
+@media (max-width: 800px) {
+  .auth-art {
+    display: none;
+  }
+}
+
+.auth-card p.subtitle {
+  margin: 0 0 8px;
+  text-align: right;
+}
+
+/* אייקון קטן בקו דק, לפני טקסט */
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -3px;
+}
+
+/* הלוגו: מצפן בקו טורקיז */
+.logo-icon {
+  width: 1.1em;
+  height: 1.1em;
+  stroke: #14b8a6;
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vertical-align: -0.18em;
+}

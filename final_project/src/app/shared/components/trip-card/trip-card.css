@@ -1,74 +1,132 @@
+/* כרטיס טיול: עולה קצת למעלה כשעוברים עליו עם העכבר */
 .card {
   display: flex;
   flex-direction: column;
-  border: 1px solid #ddd;
-  border-radius: 10px;
+  height: 100%;
+  border-radius: 12px;
   overflow: hidden;
   background: #fff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 20px rgba(15, 42, 61, 0.1);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(15, 42, 61, 0.2);
+}
+
+.image-box {
+  position: relative;
+  overflow: hidden;
 }
 
 .card-image {
+  display: block;
   width: 100%;
-  height: 160px;
+  height: 230px;
   object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.card:hover .card-image {
+  transform: scale(1.03);
+}
+
+.price-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #0f2a3d;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .card-body {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 12px;
+  padding: 16px 18px 18px;
 }
 
 .card-body h3 {
   margin: 0;
+  font-size: 20px;
+  color: #0f172a;
 }
 
 .destination {
   margin: 0;
-  color: #555;
+  color: #64748b;
+  font-weight: 500;
 }
 
+.meta {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* קישור טקסט טורקיז, כמו "לפרטים והרשמה ›" */
 .view-button {
   align-self: flex-start;
-  margin-top: 6px;
-  padding: 6px 14px;
-  border-radius: 6px;
-  background: #2f6fb0;
-  color: #fff;
+  margin-top: auto;
+  padding: 6px 0 0;
+  color: #0d9488;
+  font-weight: 500;
   text-decoration: none;
+  transition: color 0.2s, gap 0.2s;
+}
+
+.view-button::after {
+  content: ' ‹';
+  font-size: 18px;
 }
 
 .view-button:hover {
-  background: #255a91;
+  color: #0f2a3d;
 }
 
 .admin-actions {
   display: flex;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .admin-actions button {
-  padding: 5px 12px;
-  border: 1px solid #2f6fb0;
+  flex: 1;
+  padding: 7px 12px;
+  border: 1px solid #0f2a3d;
   border-radius: 6px;
   background: #fff;
-  color: #2f6fb0;
+  color: #0f2a3d;
   cursor: pointer;
 }
 
+.admin-actions button:hover:not(:disabled) {
+  background: #0f2a3d;
+  color: #fff;
+}
+
 .admin-actions button.delete {
-  border-color: #c0392b;
-  color: #c0392b;
+  border-color: #d64545;
+  color: #d64545;
+}
+
+.admin-actions button.delete:hover:not(:disabled) {
+  background: #d64545;
+  color: #fff;
 }
 
 .admin-actions button:disabled {
-  border-color: #ccc;
+  border-color: #ddd;
   color: #aaa;
   cursor: not-allowed;
 }
+
 
 /* שורת התגיות: מסודרות אחת ליד השנייה, ויורדות שורה אם אין מקום */
 .tags {
@@ -79,9 +137,28 @@
 
 /* תגית אחת: תווית קטנה עם רקע כחול בהיר ופינות מעוגלות */
 .tag {
+  font-weight: 500;
   padding: 2px 10px;
-  border-radius: 12px;
-  background: #e8f0fa;
-  color: #2f6fb0;
+  border-radius: 6px;
+  background: #e6f6f6;
+  color: #0b7a7a;
   font-size: 0.85em;
+}
+
+/* שורת התאריך והימים, עם אייקונים */
+.meta {
+  display: flex;
+  gap: 14px;
+}
+
+.meta span,
+.destination {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.destination .icon,
+.meta .icon {
+  color: #14b8a6;
 }

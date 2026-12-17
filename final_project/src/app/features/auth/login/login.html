@@ -1,29 +1,40 @@
-<div class="login-page">
-  <h2>התחברות</h2>
+<!-- העמוד מחולק לשניים: תמונה בצד אחד והטופס בצד השני -->
+<div class="auth-page">
+  <aside class="auth-art">
+    <h1><svg class="logo-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg> Trip Planner</h1>
+    <p>מתכננים את הטיול הבא לחו"ל</p>
+  </aside>
 
-  <form [formGroup]="form" (ngSubmit)="submit()">
-    <label>
-      שם משתמש
-      <input type="text" formControlName="name" />
-    </label>
-    @if (form.controls.name.touched && form.controls.name.hasError('required')) {
-      <div class="error">חובה להזין שם משתמש</div>
-    }
+  <div class="auth-side">
+    <div class="login-page auth-card">
+      <h2>התחברות</h2>
+      <p class="subtitle">טוב לראות אותך שוב! יש להתחבר כדי להמשיך</p>
 
-    <label>
-      סיסמה
-      <input type="password" formControlName="password" />
-    </label>
-    @if (form.controls.password.touched && form.controls.password.hasError('required')) {
-      <div class="error">חובה להזין סיסמה</div>
-    }
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <label>
+          שם משתמש
+          <input type="text" formControlName="name" />
+        </label>
+        @if (form.controls.name.touched && form.controls.name.hasError('required')) {
+          <div class="error">חובה להזין שם משתמש</div>
+        }
 
-    @if (error()) {
-      <div class="error">{{ error() }}</div>
-    }
+        <label>
+          סיסמה
+          <input type="password" formControlName="password" />
+        </label>
+        @if (form.controls.password.touched && form.controls.password.hasError('required')) {
+          <div class="error">חובה להזין סיסמה</div>
+        }
 
-    <button type="submit">התחברות</button>
-  </form>
+        @if (error()) {
+          <div class="error">{{ error() }}</div>
+        }
 
-  <p>אין לך חשבון? <a routerLink="/register">להרשמה</a></p>
+        <button type="submit">התחברות</button>
+      </form>
+
+      <p>אין לך חשבון? <a routerLink="/register">להרשמה</a></p>
+    </div>
+  </div>
 </div>
