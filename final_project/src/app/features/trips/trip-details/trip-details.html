@@ -19,6 +19,15 @@
 <p><strong>מחיר:</strong> {{ t.price }} ₪ לאדם</p>
       
 <p><strong>רשומים:</strong> {{ t.registeredCount }} מתוך {{ t.maxPeople }}</p>
+
+<!-- התגיות של הטיול. t הוא הטיול, מה-as שבראש הדף -->
+@if (t.tags.length > 0) {
+  <div class="tags">
+    @for (tag of t.tags; track tag) {
+      <span class="tag">{{ tag }}</span>
+    }
+  </div>
+}
       
 @if (t.description) {
         

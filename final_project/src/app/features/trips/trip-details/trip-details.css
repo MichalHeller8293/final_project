@@ -85,3 +85,20 @@
   opacity: 0.6;
   cursor: default;
 }
+
+/* שורת התגיות בדף הפרטים */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+/* תגית אחת, אותו עיצוב כמו בכרטיס */
+.tag {
+  padding: 3px 12px;
+  border-radius: 12px;
+  background: #e8f0fa;
+  color: #2f6fb0;
+  font-size: 0.9em;
+}
