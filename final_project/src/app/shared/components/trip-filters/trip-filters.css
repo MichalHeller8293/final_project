@@ -6,9 +6,9 @@
   gap: 14px;
   padding: 18px 20px;
   margin-bottom: 24px;
-  border-radius: 16px;
+  border-radius: 12px;
   background: #fff;
-  box-shadow: 0 6px 20px rgba(15, 76, 129, 0.08);
+  box-shadow: 0 6px 20px rgba(15, 42, 61, 0.08);
 }
 
 .filters label {
@@ -35,18 +35,18 @@
 .buttons button {
   padding: 10px 22px;
   border: none;
-  border-radius: 10px;
+  border-radius: 6px;
   font-weight: 500;
   cursor: pointer;
 }
 
 .buttons button[type='submit'] {
-  background: #f28c28;
+  background: #14b8a6;
   color: #fff;
 }
 
 .buttons button[type='submit']:hover {
-  background: #d9741a;
+  background: #0d9488;
 }
 
 .buttons button[type='button'] {

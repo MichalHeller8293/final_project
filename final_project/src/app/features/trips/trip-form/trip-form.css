@@ -2,16 +2,16 @@
 .trip-form {
   padding: 24px 26px;
   margin-bottom: 24px;
-  border-top: 5px solid #f28c28;
-  border-radius: 16px;
+  border-top: 5px solid #14b8a6;
+  border-radius: 12px;
   background: #fff;
-  box-shadow: 0 10px 28px rgba(15, 76, 129, 0.14);
+  box-shadow: 0 10px 28px rgba(15, 42, 61, 0.14);
 }
 
 .trip-form h3 {
   margin: 0 0 16px;
   font-size: 22px;
-  color: #0f4c81;
+  color: #0f2a3d;
 }
 
 .fields {
@@ -64,7 +64,7 @@
   align-items: center;
   gap: 6px;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: #eef6f6;
   color: #0b7a7a;
   cursor: pointer;
@@ -79,18 +79,18 @@
 .buttons button {
   padding: 10px 26px;
   border: none;
-  border-radius: 10px;
+  border-radius: 6px;
   font-weight: 500;
   cursor: pointer;
 }
 
 .buttons button[type='submit'] {
-  background: #0f4c81;
+  background: #0f2a3d;
   color: #fff;
 }
 
 .buttons button[type='submit']:hover {
-  background: #0b3a63;
+  background: #081c2b;
 }
 
 .buttons button[type='button'] {

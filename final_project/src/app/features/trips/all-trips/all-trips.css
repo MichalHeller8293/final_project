@@ -5,16 +5,15 @@
   margin: 32px auto 0;
   padding: 12px 36px;
   border: none;
-  border-radius: 999px;
-  background: #0f4c81;
+  border-radius: 6px;
+  background: #0f2a3d;
   color: #fff;
   font-weight: 500;
-  box-shadow: 0 6px 16px rgba(15, 76, 129, 0.25);
   cursor: pointer;
 }
 
 .load-more:hover:not(:disabled) {
-  background: #f28c28;
+  background: #14b8a6;
 }
 
 .load-more:disabled {
@@ -25,15 +24,14 @@
 .add-button {
   padding: 12px 24px;
   border: none;
-  border-radius: 999px;
-  background: #f28c28;
+  border-radius: 6px;
+  background: #14b8a6;
   color: #fff;
   font-size: 16px;
   font-weight: 700;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
   cursor: pointer;
 }
 
 .add-button:hover {
-  background: #d9741a;
+  background: #0d9488;
 }
